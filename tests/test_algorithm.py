@@ -7,7 +7,7 @@ Labyrinth 4 x 4, 25 % Regale, Zufalls-Seed 422, ohne Rutschen, T = 32, Baum der 
     0 1 0 0
 Runde 0: ein Lauf des Experten, D0 = [(6,N), (5,N), (3,O), (4,N), (0,O), (1,O)]. Erste Aufteilung des Baums (Gini, Merkmal Zeile vor Spalte, kleinere Schwelle zuerst):
 Zeile <= 0 trennt {0, 1} (beide O) von {3, 4, 5, 6} (O, N, N, N): gewichtete Gini-Unreinheit 4/6 · (1 - (1/4)² - (3/4)²) = 4/6 · 6/16 = 1/4; Zeile <= 1 liefert ebenfalls 1/4, Zeile <= 2 liefert 2/5 (der Gleichstand
-geht an die erste), Spalte <= 0 liefert 4/9. Rechts davon trennt Zeile <= 1 die Zustände {3, 4} (O, N: Gleichstand, kleinerer Aktionsindex N) von {5, 6}: Feld 3 bekommt N statt O,
+geht an die erste), Spalte <= 0 liefert 4/9, Spalte <= 1 liefert 2/5. Rechts davon trennt Zeile <= 1 die Zustände {3, 4} (O, N: Gleichstand, kleinerer Aktionsindex N) von {5, 6}: Feld 3 bekommt N statt O,
 der Lerner steht an der Wand und bleibt 32 Schritte hängen: Rückgabe -32, Regret 4 - (-32) = 36."""
 
 import numpy as np
@@ -44,7 +44,7 @@ def test_der_kleine_fall_hat_sieben_felder_und_den_handgerechneten_experten(klei
 def test_runde_0_der_lauf_des_experten_und_die_erste_aufteilung(klein, runden):
     lauf = D.experten_laeufe(klein, C.KLEIN_SEED, 1)[0]
     assert lauf == [(6, N), (5, N), (3, O), (4, N), (0, O), (1, O)]
-    # Gini von Hand mit Brüchen: Zeile <= 0, Zeile <= 1 und Spalte <= 0 auf den sechs Paaren
+    # Gini von Hand mit Brüchen: alle fünf Kandidaten (Zeile <= 0, 1, 2; Spalte <= 0, 1) auf den sechs Paaren
     zeile = {s: klein.lab.zellen[s][0] for s, _ in lauf}
     spalte = {s: klein.lab.zellen[s][1] for s, _ in lauf}
     aktion = dict(lauf)
@@ -60,7 +60,7 @@ def test_runde_0_der_lauf_des_experten_und_die_erste_aufteilung(klein, runden):
         return (len(links) * gini(links) + len(rechts) * gini(rechts)) / len(aktion)
 
     assert punkte(zeile, 0) == pytest.approx(0.25) and punkte(zeile, 1) == pytest.approx(0.25) and punkte(zeile, 2) == pytest.approx(2 / 5)
-    assert punkte(spalte, 0) == pytest.approx(4 / 9)
+    assert punkte(spalte, 0) == pytest.approx(4 / 9) and punkte(spalte, 1) == pytest.approx(2 / 5)
     r0 = runden[0]
     assert r0.politik.argmax(axis=1).tolist() == [O, O, O, N, N, N, N]           # Feld 3 bekommt N statt O (Gleichstand O/N im Blatt {3, 4})
     assert r0.bew.rueckgabe_lerner == pytest.approx(-32.0) and r0.bew.regret == pytest.approx(36.0)

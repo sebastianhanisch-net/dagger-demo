@@ -78,7 +78,8 @@ with st.expander("So funktioniert DAgger", expanded=True):
 3. **Der Vergleich:** Verhaltensklonen bekommt dieselbe Zahl **Läufe des Experten** (1 + Läufe je Runde · Runde). Gemessen wird der **Regret**, was die Regel gegenüber dem Experten verschenkt.
 
 *Abgrenzung:* DAgger fragt nach den Feldern, die der Lerner **tatsächlich besucht**, nicht nach den informativsten (das wäre aktives Lernen). Der Lerner sieht keine Belohnung (kein Reinforcement Learning).
-Die Garantie aus Ross et al. (2011) gilt für Lerner, die im Mittel nicht schlechter werden (No-Regret); die Bäume dieser Demo sind das nicht, die Garantie wird hier nicht behauptet.
+Die Garantie aus Ross et al. (2011, Theorem 3.2) braucht einen No-Regret-Lerner, also einen, dessen mittlerer Rückstand auf die beste feste Regel im Rückblick über die Runden gegen null geht, und eine stark konvexe Verlustfunktion.
+Für die Lerner dieser Demo ist das nicht gezeigt; die Garantie wird hier nicht behauptet.
         """
     )
 
@@ -228,7 +229,7 @@ st.markdown(
 | **Der Lerner lernt aus den neuen Beschriftungen** | Ein flacher Baum lernt den Weg oft nicht fehlerfrei (Zählung im Experiment); mit Tiefe 3 heilt DAgger nur einen Teil der Ausfälle (Tabelle oben). | – |
 | **Der Experte ist jederzeit befragbar** | DAgger braucht den Experten **während des Lernens**, nicht nur vorab: In der Demo kostet jede Beschriftung nichts, in der Praxis ist das oft der teure Teil. | – |
 | **Jede Runde wird besser** | Nicht zwingend: Der Regret kann zwischen Runden steigen (Mittelwerte im Experiment; im kleinen Fall von Hand nachgerechnet, weil die Beschriftungen die Aufteilung des Baums verschieben). Bei den Mittelwerten ist die Ursache nicht einzeln belegt. | – |
-| **Die Garantie aus der Literatur gilt** | Ross et al. (2011) beweisen eine Schranke für Lerner, die im Mittel nicht schlechter werden (No-Regret). Entscheidungsbäume sind das nicht; die Garantie wird hier nicht getestet oder behauptet. | – |
+| **Die Garantie aus der Literatur gilt** | Ross et al. (2011) beweisen die Schranke für No-Regret-Lerner (der mittlere Rückstand auf die beste feste Regel im Rückblick geht gegen null) bei stark konvexem Verlust. Für die Lerner dieser Demo ist das nicht gezeigt; die Garantie wird hier nicht getestet oder behauptet. | – |
 | **Ein Labyrinthtyp, ein Experte** | 10 × 10 mit 22 % Regalen (voreingestellt), deterministischer Experte; Aussagen über andere Welten sind nicht gedeckt. | Nachfolger: Vielgestaltiger Experte |
 """
 )
@@ -245,13 +246,13 @@ Gesucht ist eine Regel $\hat\pi$, die möglichst wenig Rückgabe verschenkt: $\t
 
 $$\mathcal D_{k+1} = \mathcal D_k \;\cup\; \{(s, \pi^*(s)) : s \text{ besucht von } \hat\pi_k \text{ auf seinen Läufen}\}, \qquad \hat\pi_{k+1} = \text{lerne}(\mathcal D_{k+1}).$$
 
-$\beta$ ist 1 nur im ersten Lauf (dort führt der Experte), danach 0 (der Lerner führt). **Verhaltensklonen** mit gleich vielen Läufen des Experten lernt aus $1 + m \cdot k$ Läufen des Experten
+$\beta$ ist 1 nur im ersten Lauf (dort führt der Experte), danach 0 (der Lerner führt). Anders als Algorithmus 3.1 der Arbeit, der am Ende die auf Prüfdaten beste Regel zurückgibt, wertet die Demo die Regel jeder Runde aus. **Verhaltensklonen** mit gleich vielen Läufen des Experten lernt aus $1 + m \cdot k$ Läufen des Experten
 ($m$ = Läufe des Lerners je Runde). Die Vergleichsgröße ist der Regret nach Runde $k$.
 
 **Invarianten (getestet).** Jedes Paar $(s, a)$ im Datensatz hat $a = \pi^*(s)$; der Datensatz wächst mit jeder Runde; ohne Rutschen ist jeder Lauf des Experten derselbe Weg, mehr Läufe ändern den Datensatz von Verhaltensklonen nicht.
 
-**Literatur.** Theorem 2.2 (Abschnitt 2.2): Regret $\le u\,T\,\epsilon$ mit $\epsilon$ unter der eigenen Verteilung des Lerners und $u$ dem größten Zuwachs des Rest-Ertrags durch eine einzige Abweichung vom Experten; gilt in jeder Runde.
-Theorem 3.2 verlangt einen No-Regret-Lerner und wird hier nicht getestet. Die Theoremnummern stammen aus der arXiv-Fassung (1011.0686).
+**Literatur.** Theorem 2.2 (Abschnitt 2.2): Regret $\le u\,T\,\epsilon$ mit $\epsilon$ unter der eigenen Verteilung des Lerners und $u$ dem größten Verlust an Rest-Ertrag durch eine einzige Abweichung vom Experten; gilt in jeder Runde.
+Theorem 3.2 verlangt einen No-Regret-Lerner und wird hier nicht getestet. Die Theoremnummern sind die der Druckfassung (AISTATS 2011, PMLR 15).
         """
     )
 

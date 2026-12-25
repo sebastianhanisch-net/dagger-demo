@@ -1,7 +1,7 @@
 """Schicht Literatur (ORACLE-PLAYBOOK §5): Ross, Gordon und Bagnell (2011), Theorem 2.2 (Abschnitt 2.2) in jeder Runde von DAgger.
 
-Theorem 2.2: J(π) <= J(π*) + u T ε, mit ε = mittlerem Fehler je Zeitschritt unter der **eigenen** Verteilung des Lerners und u = größtem Zuwachs des Rest-Ertrags durch eine einzige Abweichung.
-Die Theoremnummern stammen aus der arXiv-Fassung (1011.0686). Theorem 3.2 (verlangt einen No-Regret-Lerner) wird **nicht** getestet: Die Bäume dieser Demo sind keine No-Regret-Lerner.
+Theorem 2.2: J(π) <= J(π*) + u T ε, mit ε = mittlerem Fehler je Zeitschritt unter der **eigenen** Verteilung des Lerners und u = größtem Verlust an Rest-Ertrag durch eine einzige Abweichung.
+Die Theoremnummern sind die der Druckfassung (AISTATS 2011, PMLR 15). Theorem 3.2 (verlangt einen No-Regret-Lerner) wird **nicht** getestet: für die Lerner dieser Demo ist diese Eigenschaft nicht gezeigt.
 Die Prüfung zeigt, dass die Schranke an diesen Instanzen in jeder Runde hält, nicht, dass der Satz bewiesen ist; Fälle mit Regret 0 und ε = 0 sind Gleichheiten 0 <= 0 und werden mitgezählt."""
 
 import bewertung as B
