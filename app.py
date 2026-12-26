@@ -73,7 +73,7 @@ Weiter unten: das **🔬 Experiment** über 40 feste Labyrinthe, die Tabelle **�
 with st.expander("💬 In einfachen Worten"):
     st.markdown(
         """
-Ein Lagerroboter soll in einem Labyrinth aus Regalen zur **Packstation** finden. Der **Experte** kennt den kürzesten Weg und fährt ihn einmal vor; der Roboter lernt daraus eine Regel. Danach fährt der Roboter **allein**. Der Experte sagt für jedes Feld, auf dem der Roboter dabei stand, in welche Richtung es richtig weitergegangen wäre. Diese Paare aus Feld und Richtung kommen zum bisherigen Datensatz dazu, und der Roboter lernt auf **allem** neu. Das ist **DAgger**.
+Ein Lagerroboter soll in einem Labyrinth aus Regalen zur **Packstation** finden. Der **Experte** kennt den besten Weg und fährt ihn einmal vor; der Roboter lernt daraus eine Regel. Danach fährt der Roboter **allein**. Der Experte sagt für jedes Feld, auf dem der Roboter dabei stand, in welche Richtung es richtig weitergegangen wäre. Diese Paare aus Feld und Richtung kommen zum bisherigen Datensatz dazu, und der Roboter lernt auf **allem** neu. Das ist **DAgger**.
 
 Zum Vergleich lernt das bloße Abschreiben (Verhaltensklonen) aus gleich vielen Läufen des Experten. Die Demo zählt, in wie vielen Labyrinthen die Regel scheitert, und fragt, wann die Beschriftung hilft und wann nicht.
 
