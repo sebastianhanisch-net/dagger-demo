@@ -69,6 +69,19 @@ Weiter unten: das **🔬 Experiment** über 40 feste Labyrinthe, die Tabelle **�
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/dagger-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Lagerroboter soll in einem Labyrinth aus Regalen zur **Packstation** finden. Der **Experte** kennt den kürzesten Weg und fährt ihn einmal vor; der Roboter lernt daraus eine Regel. Danach fährt der Roboter **allein**. Der Experte sagt für jedes Feld, auf dem der Roboter dabei stand, in welche Richtung es richtig weitergegangen wäre. Diese Paare aus Feld und Richtung kommen zum bisherigen Datensatz dazu, und der Roboter lernt auf **allem** neu. Das ist **DAgger**.
+
+Zum Vergleich lernt das bloße Abschreiben (Verhaltensklonen) aus gleich vielen Läufen des Experten. Die Demo zählt, in wie vielen Labyrinthen die Regel scheitert, und fragt, wann die Beschriftung hilft und wann nicht.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/dagger-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert DAgger", expanded=True):
     st.markdown(
         """
@@ -237,6 +250,25 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/dagger-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind das Labyrinth als Modell (Übergänge $P(t \mid s, a)$, Belohnung $r(s, a)$) und ein Experte $\pi^*$, den man für beliebige Felder befragen kann. Gesucht ist eine Regel $\hat\pi$, die möglichst wenig Rückgabe gegenüber dem Experten verschenkt.
+
+| Symbol | Bedeutung |
+|---|---|
+| $s$, $a$ | Feld (Zustand) und Richtung (Aktion) |
+| $\pi^*$, $\hat\pi_k$ | Experte und die gelernte Regel nach Runde $k$ |
+| $\mathcal D_k$ | Datensatz aus Paaren (Feld, Richtung des Experten) nach Runde $k$ |
+| $\text{lerne}(\cdot)$ | der gewählte Lerner (Tabelle, 1-NN oder flacher Baum), der aus einem Datensatz eine Regel macht |
+| $\beta$ | Anteil, mit dem der Experte statt des Lerners führt: $1$ nur im ersten Lauf, danach $0$ |
+| $m$ | Läufe des Lerners je Runde |
+| $J_T(\pi)$, Regret | Rückgabe in $T$ Schritten; $\text{Regret} = J_T(\pi^*) - J_T(\hat\pi)$ |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/dagger-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Gegeben und gesucht.** Gegeben sind das Labyrinth als Modell (Übergänge $P(t \mid s, a)$, Belohnung $r(s, a)$) und der Experte $\pi^*$, den man **für beliebige Felder befragen** kann.
